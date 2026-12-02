@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Grand Slam School - Academia de Tenis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Segoe+UI:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0d1b2a 0%, #1b263b 100%);
+            --nav-bg: #0a192f;
+            --accent-gold: #ffd700;
+            --accent-gold-hover: #e6c200;
+            --text-main: #ffffff;
+            --text-muted: #b0c4de;
+            --card-bg: rgba(27, 38, 59, 0.85);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            font-family: 'Segoe UI', sans-serif;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: var(--nav-bg);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px 20px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 17px;
+            font-weight: 600;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--accent-gold);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent-gold);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after, nav a.active::after {
+            width: 100%;
+        }
+
+        .nav-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-gold);
+        }
+
+        main {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 40px 20px;
+            flex: 1;
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .logo-container img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 4px solid var(--accent-gold);
+            object-fit: cover;
+            box-shadow: var(--shadow);
+        }
+
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-gold);
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: clamp(24px, 3vw, 38px);
+            margin-bottom: 15px;
+        }
+
+        .lead {
+            text-align: center;
+            font-size: clamp(16px, 1.8vw, 20px);
+            color: var(--text-muted);
+            max-width: 850px;
+            margin: 0 auto 40px auto;
+            line-height: 1.6;
+        }
+
+        .video-container {
+            max-width: 900px;
+            margin: 30px auto;
+            background: var(--card-bg);
+            padding: 10px;
+            border-radius: 20px;
+            border: 4px solid var(--accent-gold);
+            box-shadow: var(--shadow);
+        }
+
+        video {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            display: block;
+        }
+
+        .info-section {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.2);
+        }
+
+        .card h3 {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .card p, .service-list-item {
+            color: var(--text-muted);
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        .service-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .service-item {
+            background-color: rgba(255, 215, 0, 0.05);
+            border-left: 5px solid var(--accent-gold);
+            margin: 20px 0;
+            padding: 18px;
+            border-radius: 8px;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .service-item:hover {
+            transform: translateX(6px);
+            background-color: rgba(255, 215, 0, 0.1);
+        }
+
+        .service-item p {
+            color: #fff;
+            margin-top: 10px;
+        }
+
+        .service-media {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .service-media img, .service-media video {
+            max-width: 100%;
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 3px solid var(--accent-gold);
+        }
+
+        footer {
+            background-color: var(--nav-bg);
+            padding: 30px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255,215,0,0.1);
+            margin-top: auto;
+        }
+
+        .socials {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .socials img {
+            width: 36px;
+            height: 36px;
+            transition: transform 0.2s ease, filter 0.2s ease;
+            filter: grayscale(30%);
+        }
+
+        .socials img:hover {
+            transform: scale(1.15);
+            filter: none;
+        }
+
+        .legal {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 10px;
+        }
+
+        @media (min-width: 768px) {
+            .service-item p {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <img src="cancha.jpg" alt="Tenis" class="nav-icon" />
+            <a href="index.html" class="active">Inicio</a>
+            <a href="mas_sobre_nosotros.html">Conoce Más</a>
+            <a href="servicios.html">Servicios</a>
+            <a href="contactos.html">Contacto</a>
+            <img src="cancha.jpg" alt="Tenis" class="nav-icon" />
+        </nav>
+    </header>
+
+    <main>
+        <div class="logo-container">
+            <img src="logo.png" alt="Grand Slam School Logo" title="Grand Slam School" />
+        </div>
+        
+        <h1>Desarrollamos habilidades, construimos campeones</h1>
+        <p class="lead">En Grand Slam School cultivamos habilidades y valores que trascienden el deporte.<br><em>"El tenis te forma, la vida te transforma"</em> — excelencia y crecimiento integral.</p>
+        
+        <div class="video-container">
+            <video controls autoplay muted loop>
+                <source src="tenis2.mp4" type="video/mp4">
+                <source src="tenis2.webm" type="video/webm">
+                Tu navegador no soporta la reproducción de video.
+            </video>
+        </div>
+
+        <section class="info-section">
+            <div class="card">
+                <h3>Somos tu mejor opción</h3>
+                <p>"En Grand Slam School creemos que el tenis es más que un deporte: es una escuela de vida. Cada entrenamiento es una oportunidad para crecer, aprender y superar tus propios límites."</p>
+            </div>
+       
+            <div class="card">
+                <h3>Servicios Destacados</h3>
+                <ul class="service-list">
+                    <li class="service-item">
+                        <strong>Entrenamiento Personalizado:</strong> Programas diseñados según el nivel y objetivos específicos de cada jugador.
+                        <div class="service-media">
+                            <video controls autoplay muted loop style="max-width: 100%;">
+                                <source src="video1.mp4" type="video/mp4">
+                                Tu navegador no soporta video.
+                            </video>
+                        </div>
+                    </li>
+                    
+                    <li class="service-item">
+                        <strong>Clases para Niños y Jóvenes:</strong> Formación divertida y disciplinada para desarrollar habilidades desde temprana edad.
+                        <div class="service-media">
+                            <img src="formación.jpg" alt="Formación infantil" />
+                        </div>
+                    </li>
+                    
+                    <li class="service-item">
+                        <strong>Preparación Competitiva:</strong> Entrenamiento intensivo orientado a torneos locales y nacionales.
+                        <div class="service-media">
+                            <img src="intenso.jpg" alt="Preparación competitiva" />
+                        </div>
+                    </li>
+                    
+                    <li class="service-item">
+                        <strong>Desarrollo Integral:</strong> Fomentamos valores clave como la disciplina, el respeto y el trabajo en equipo.
+                        <div class="service-media">
+                            <img src="respeto.jpg" alt="Desarrollo integral" />
+                        </div>
+                    </li>
+
+                    <li class="service-item">
+                        <strong>Clínicas Intensivas:</strong> Experiencias de alto rendimiento para optimizar la técnica y la estrategia táctica.
+                        <div class="service-media">
+                            <img src="mejora.jpeg" alt="Clínicas de tenis" />
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div>Síguenos en redes sociales</div>
+        <div class="socials" aria-label="Redes sociales">
+            <a href="https://www.facebook.com/share/1Asb5wFu9s/?mibextid=wwXIfr" target="_blank">
+                <img src="face.png" alt="Facebook">
+            </a>
+            <a href="https://www.instagram.com" target="_blank">
+                <img src="int.png" alt="Instagram">
+            </a>
+            <a href="https://www.tiktok.com" target="_blank">
+                <img src="tik.png" alt="TikTok">
+            </a>
+        </div>
+        <div class="legal">&copy; 2026 Grand Slam School. Todos los derechos reservados.</div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currículum del Profesor - Grand Slam School</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Segoe+UI:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0d1b2a 0%, #1b263b 100%);
+            --accent-gold: #ffd700;
+            --text-main: #ffffff;
+            --text-muted: #b0c4de;
+            --card-bg: rgba(13, 27, 42, 0.95);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: var(--bg-gradient);
+            font-family: 'Segoe UI', sans-serif;
+            color: var(--text-main);
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .curriculum {
+            max-width: 900px;
+            width: 100%;
+            padding: 40px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-gold);
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+        }
+
+        .curriculum > h2 {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 35px;
+        }
+
+        .profile {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .profile img {
+            width: 180px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent-gold);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+            margin-bottom: 15px;
+        }
+
+        .profile h3 {
+            font-size: 26px;
+            color: #ffffff;
+            margin-bottom: 5px;
+        }
+
+        .profile .title {
+            font-size: 18px;
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        .section-box {
+            margin-bottom: 30px;
+        }
+
+        .curriculum h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--accent-gold);
+            padding-bottom: 8px;
+        }
+
+        .curriculum ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .curriculum li {
+            margin: 12px 0;
+            padding-left: 35px;
+            position: relative;
+            color: var(--text-muted);
+            font-size: 17px;
+            line-height: 1.5;
+        }
+
+        .curriculum li::before {
+            content: "🎾";
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: var(--accent-gold);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: transform 0.2s ease;
+        }
+
+        .back-link:hover {
+            transform: translateX(-5px);
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .curriculum {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<section class="curriculum">
+    <h2>Currículum del Profesor</h2>
+  
+    <div class="profile">
+        <img src="profe.jpg" alt="Profesor Juan Alberto Martínez Hernández">
+        <h3>Juan Alberto Martínez Hernández</h3>
+        <p class="title">Entrenador Principal - Grand Slam School</p>
+    </div>
+
+    <div class="section-box">
+        <h3>Experiencia Profesional</h3>
+        <ul>
+            <li>7 años como Entrenador de Tenis Profesional en el Club De Golf San Carlos.</li>
+            <li>Certificación oficial ITF (International Tennis Federation) en Playing Tennis y Coaching.</li>
+        </ul>
+    </div>
+
+    <div class="section-box">
+        <h3>Conocimientos Académicos y Técnicos</h3>
+        <ul>
+            <li>Dominio avanzado en metodologías modernas de entrenamiento deportivo.</li>
+            <li>Auxiliar en prevención y gestión de lesiones básicas durante la práctica del tenis.</li>
+            <li>Especialista en análisis biomecánico de golpes y ejecución motriz.</li>
+            <li>Experto en técnicas especializadas de footwork (desplazamientos en cancha).</li>
+            <li>Aplicación de psicología del deporte para la fortaleza mental competitiva.</li>
+        </ul>
+    </div>
+
+    <div class="section-box">
+        <h3>Logros Destacados</h3>
+        <ul>
+            <li>Formación y dirección exitosa de campeones en categorías juveniles.</li>
+            <li>Liderazgo en programas institucionales de desarrollo tenístico.</li>
+            <li>Preparación y dirección en competencias de alto rendimiento y circuitos amateurs.</li>
+        </ul>
+    </div>
+
+    <a href="contactos.html" class="back-link">← Volver a Contacto</a>
+</section>
+
+</body>
+</html>
